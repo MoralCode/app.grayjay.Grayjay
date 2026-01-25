@@ -25,15 +25,13 @@ jobs:
 
       - name: Clone Target Repository with Submodules (and SKIP SMUDGE)
         run: |
-          mkdir Grayjay.Desktop
-          cd Grayjay.Desktop
+          git config lfs.smudge.skip true
 
-          git init
-          git remote add origin https://gitlab.futo.org/videostreaming/Grayjay.Desktop
+          git clone https://gitlab.futo.org/videostreaming/Grayjay.Desktop
+          cd Grayjay.Desktop
 
           # Checkout the main branch, or a specific ref if needed
           # For LFS, we need to skip smudge for the initial clone
-          git config lfs.smudge.skip true
           yq -r '.modules[] | select(.name == "grayjay").sources[] | select(.url == "https://gitlab.futo.org/videostreaming/Grayjay.Desktop.git").commit' app.grayjay.Grayjay.yaml 2> /dev/null
           git checkout $GRAYJAY_DESKTOP_VERSION
           git submodule update --init --recursive --jobs 4 # Checkout submodules of the target repo
