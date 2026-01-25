@@ -32,10 +32,7 @@ jobs:
         run:  |
           cd Grayjay.Desktop
           git config lfs.smudge.skip true
-          # Checkout the main branch, or a specific ref if needed
-          # For LFS, we need to skip smudge for the initial clone
-          yq -r '.modules[] | select(.name == "grayjay").sources[] | select(.url == "https://gitlab.futo.org/videostreaming/Grayjay.Desktop.git").commit' app.grayjay.Grayjay.yaml 2> /dev/null
-          git checkout $GRAYJAY_DESKTOP_VERSION
+          git checkout c5e691755ef71ea778353ddde77becec3fa71579
       - name: update submodules
         run:  |
           cd Grayjay.Desktop
