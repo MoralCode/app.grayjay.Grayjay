@@ -45,10 +45,10 @@ jobs:
         # - or simply install via apt-get if your script's needs are simple
         run: |
           sudo apt-get update
-          sudo apt-get install -y flatpak # Example basic Flatpak installation
+          sudo apt-get install -y flatpak
           # Additional Flatpak setup commands, e.g., adding remotes, installing runtimes/SDKs
           flatpak remote-add --if-not-exists --user flathub https://flathub.org/repo/flathub.flatpakrepo
-          flatpak install --user flathub org.freedesktop.Sdk.Extension.dotnet8/25.08
+          flatpak install --user org.freedesktop.Sdk.Extension.dotnet8/25.08
 
       - name: Run Submodule Script
         # Make sure your script has execute permissions (+x) in the repository
