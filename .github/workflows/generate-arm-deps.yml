@@ -36,7 +36,7 @@ jobs:
       - name: update submodules
         run:  |
           cd Grayjay.Desktop
-          git submodule update --init --recursive --jobs 4
+          GIT_LFS_SKIP_SMUDGE=1 git submodule update --init --recursive --jobs 4
 
       - name: Setup Flatpak Environment
         # This is a placeholder. The actual setup depends on what your script needs.
@@ -47,8 +47,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y flatpak # Example basic Flatpak installation
           # Additional Flatpak setup commands, e.g., adding remotes, installing runtimes/SDKs
-          flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-          flatpak install flathub org.freedesktop.Sdk.Extension.dotnet8//aarch64//24.08
+          flatpak remote-add --if-not-exists --user flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user flathub org.freedesktop.Sdk.Extension.dotnet8//aarch64//24.08
 
       - name: Run Submodule Script
         # Make sure your script has execute permissions (+x) in the repository
