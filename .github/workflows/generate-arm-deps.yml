@@ -48,7 +48,7 @@ jobs:
           sudo apt-get install -y flatpak # Example basic Flatpak installation
           # Additional Flatpak setup commands, e.g., adding remotes, installing runtimes/SDKs
           flatpak remote-add --if-not-exists --user flathub https://flathub.org/repo/flathub.flatpakrepo
-          flatpak install --user flathub org.freedesktop.Sdk.Extension.dotnet8//aarch64//25.08
+          flatpak install --user flathub org.freedesktop.Sdk.Extension.dotnet8/25.08
 
       - name: Run Submodule Script
         # Make sure your script has execute permissions (+x) in the repository
