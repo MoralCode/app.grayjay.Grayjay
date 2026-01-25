@@ -27,7 +27,7 @@ jobs:
         run: |
           
 
-          GIT_LFS_SKIP_SMUDGE=1 git clone https://gitlab.futo.org/videostreaming/Grayjay.Desktop
+          GIT_LFS_SKIP_SMUDGE=1 git clone https://gitlab.futo.org/videostreaming/Grayjay.Desktop.git/
           cd Grayjay.Desktop
           git config lfs.smudge.skip true
           # Checkout the main branch, or a specific ref if needed
