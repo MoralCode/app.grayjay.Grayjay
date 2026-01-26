@@ -48,8 +48,8 @@ jobs:
           sudo apt-get install -y flatpak
           # Additional Flatpak setup commands, e.g., adding remotes, installing runtimes/SDKs
           flatpak remote-add --if-not-exists --user flathub https://flathub.org/repo/flathub.flatpakrepo
-          flatpak install --user org.freedesktop.Sdk
-          flatpak install --user org.freedesktop.Sdk.Extension.dotnet8/25.08
+          flatpak install -y --user org.freedesktop.Sdk /25.08
+          flatpak install -y --user org.freedesktop.Sdk.Extension.dotnet8/25.08
 
       - name: Run Submodule Script
         # Make sure your script has execute permissions (+x) in the repository
